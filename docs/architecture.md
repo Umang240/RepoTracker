@@ -15,6 +15,8 @@ Command Handlers
   ├── add
   ├── commit
   └── push
+  ├── pull
+  └── revert
   │
   ▼
 Repository Engine
@@ -93,4 +95,37 @@ Local Repository
   │
   ▼
 AWS S3 Bucket
+
+
+## pull flow
+
+AWS S3 Bucket
+ │
+ ▼
+Download Commits
+ │
+ ▼
+Download Objects
+ │
+ ▼
+Download Refs
+ │
+ ▼
+Update Local Repository
+
+
+## revert flow
+Commit Hash
+ │
+ ▼
+Read Commit Metadata
+ │
+ ▼
+Get Object Hashes
+ │
+ ▼
+Read Objects
+ │
+ ▼
+Restore Files
 ```

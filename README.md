@@ -37,6 +37,8 @@ node server.js init
 node server.js add <filename>
 node server.js commit "message"
 node server.js push
+node server.js pull
+node server.js revert <commit.hash>
 ```
 
 ## Current Progress
@@ -45,10 +47,8 @@ node server.js push
 * ✅ add
 * ✅ commit
 * ✅ push
-* ⬜ log
-* ⬜ checkout
-* ⬜ branch
-* ⬜ merge
+* ✅ pull
+* ✅ revert
 
 ## Learning Goals
 

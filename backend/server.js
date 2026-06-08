@@ -4,6 +4,8 @@ import { initRepo } from "./Controllers/init.js";
 import { addFile } from "./Controllers/add.js";
 import { commit } from "./Controllers/commit.js";
 import { pushRepo } from "./Controllers/push.js";
+import {pullRepo} from "./Controllers/pull.js";
+import { revertRepo } from "./Controllers/revert.js"
 
 yargs(hideBin(process.argv))
   .command(
@@ -50,7 +52,29 @@ yargs(hideBin(process.argv))
   async () => {
     await pushRepo();
   }
-)
+  )
+  .command(
+    "pull",
+    "pull commits from s3",
+    {},
+    async () => {
+      await pullRepo();
+  }
+  )
+  .command(
+  "revert <commitHash>",
+  "Revert repository to a commit",
+  (yargs) => {
+    yargs.positional("commitHash", {
+      describe: "Commit hash to revert to",
+      type: "string"
+    });
+  },
+  async (argv) => {
+    console.log("commit reverted successfully");
+    await revertRepo(argv.commitHash);
+  }
+  )
   .demandCommand(1, "Please provide a command")
   .help()
   .parse();

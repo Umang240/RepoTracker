@@ -64,39 +64,36 @@ Actions:
 
 ---
 
-## Upcoming Commands
+## pull
 
-### Log
-
-```bash
-node server.js log
-```
-
-Display commit history.
-
-### Checkout
+Pull repository data from AWS S3.
 
 ```bash
-node server.js checkout <commitHash>
+node server.js pull
 ```
 
-Restore repository state.
+Actions:
+- Download commits
+- Download objects
+- Download refs
+- Update local repository
 
-### Branch
+---
+
+## revert
+
+Restore repository files from a previous commit.
 
 ```bash
-node server.js branch <branchName>
+node server.js revert <commitHash>
 ```
 
-Create a new branch.
+Actions:
+- Read commit metadata
+- Locate objects
+- Restore file contents
 
-### Merge
-
-```bash
-node server.js merge <branchName>
+---
 ```
 
-Merge branches.
 
-```
-```
