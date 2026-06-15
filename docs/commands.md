@@ -1,8 +1,23 @@
 # RepoTracker Commands
 
+## Backend Server
+
+The backend runs an Express API server that connects to MongoDB and exposes repository-related services.
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+The server listens on `process.env.PORT || 3000` and includes a health route at `GET /`.
+
+---
+
 ## Initialize Repository
 
 ```bash
+cd backend
 node server.js init
 ```
 
@@ -21,6 +36,7 @@ Creates:
 ## Add File
 
 ```bash
+cd backend
 node server.js add app.js
 ```
 
@@ -36,6 +52,7 @@ Actions:
 ## Commit Changes
 
 ```bash
+cd backend
 node server.js commit "Initial commit"
 ```
 
@@ -52,6 +69,7 @@ Actions:
 ## Push Repository
 
 ```bash
+cd backend
 node server.js push
 ```
 
@@ -64,15 +82,17 @@ Actions:
 
 ---
 
-## pull
+## Pull Repository
 
 Pull repository data from AWS S3.
 
 ```bash
+cd backend
 node server.js pull
 ```
 
 Actions:
+
 - Download commits
 - Download objects
 - Download refs
@@ -80,20 +100,36 @@ Actions:
 
 ---
 
-## revert
+## Revert Repository
 
 Restore repository files from a previous commit.
 
 ```bash
+cd backend
 node server.js revert <commitHash>
 ```
 
 Actions:
+
 - Read commit metadata
 - Locate objects
 - Restore file contents
 
 ---
+
+## Backend Models
+
+The backend defines the following MongoDB models in `backend/models`:
+
+* `User` — username, email, password, githubUsername, bio, repositories, followedUsers, starRepos
+* `Repository` — name, description, content, visibility, owner, issues
+* `Issue` — title, description, status, repository
+
+---
+
+## Notes
+
+This repository combines version control operations with a backend data model layer for user, repository, and issue management.
 ```
 
 

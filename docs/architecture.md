@@ -3,18 +3,18 @@
 ## High-Level Architecture
 
 ```text
-User
+Client
   │
   ▼
-CLI (Yargs)
+CLI / Express API
   │
   ▼
-Command Handlers
+Backend Controllers
   │
   ├── init
   ├── add
   ├── commit
-  └── push
+  ├── push
   ├── pull
   └── revert
   │
@@ -28,24 +28,52 @@ Repository Engine
   │
   ▼
 AWS S3 (Remote Storage)
+
+Meanwhile:
+
+Express API
+  │
+  ▼
+MongoDB / Mongoose
+  ├── User
+  ├── Repository
+  └── Issue
 ```
+
+## Backend Data Model
+
+* **User**
+  * username, email, password
+  * githubUsername, bio
+  * repositories, followedUsers, starRepos
+
+* **Repository**
+  * name, description, content entries
+  * visibility, owner reference
+  * linked issues
+
+* **Issue**
+  * title, description, status
+  * repository reference
 
 ## Repository Structure
 
 ```text
+backend/
+├── Controllers/
+├── config/
+├── models/
+│   ├── issue_model.js
+│   ├── repo_model.js
+│   └── user_model.js
+├── server.js
+└── package.json
+
 .repotracker/
-│
 ├── commits/
-│   └── commitHash.json
-│
 ├── objects/
-│   └── objectHash
-│
 ├── refs/
-│   └── main
-│
 └── staging/
-    └── index.json
 ```
 
 ## Add Flow
@@ -95,10 +123,11 @@ Local Repository
   │
   ▼
 AWS S3 Bucket
+```
 
+## Pull Flow
 
-## pull flow
-
+```text
 AWS S3 Bucket
  │
  ▼
@@ -112,9 +141,11 @@ Download Refs
  │
  ▼
 Update Local Repository
+```
 
+## Revert Flow
 
-## revert flow
+```text
 Commit Hash
  │
  ▼

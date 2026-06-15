@@ -1,80 +1,42 @@
-import yargs from "yargs";
-import { hideBin } from "yargs/helpers";
-import { initRepo } from "./Controllers/init.js";
-import { addFile } from "./Controllers/add.js";
-import { commit } from "./Controllers/commit.js";
-import { pushRepo } from "./Controllers/push.js";
-import {pullRepo} from "./Controllers/pull.js";
-import { revertRepo } from "./Controllers/revert.js"
+import express from "express";
+import http from "http";
+import bodyParser from "body-parser";
+import mongoose from "mongoose";
+import cors from "cors";
+import dotenv from "dotenv";
+// import {server} from "socket.io";
 
-yargs(hideBin(process.argv))
-  .command(
-    "init",
-    "Initialize repository",
-    () => {},
-    () => {
-      console.log("repo initialized");
-      initRepo();
-    }
-  )
-  .command(
-    "add <file>",
-    "Stage the file",
-    (yargs) => {
-      yargs.positional("file", {
-        describe: "File to add",
-        type: "string"
-      });
-    },
-    async (argv) => {
-      console.log("adding a file", argv.file);
-      await addFile(argv.file);
-    }
-  )
-  .command(
-    "commit <message>",
-    "Commit changes",
-    (yargs) => {
-      yargs.positional("message", {
-        describe: "Commit message",
-        type: "string"
-      });
-    },
-    async (argv) => {
-      console.log("commit =>", argv.message);
-      await commit(argv.message);
-    }
-  )
-   .command(
-  "push",
-  "Push repository to S3",
-  {},
-  async () => {
-    await pushRepo();
-  }
-  )
-  .command(
-    "pull",
-    "pull commits from s3",
-    {},
-    async () => {
-      await pullRepo();
-  }
-  )
-  .command(
-  "revert <commitHash>",
-  "Revert repository to a commit",
-  (yargs) => {
-    yargs.positional("commitHash", {
-      describe: "Commit hash to revert to",
-      type: "string"
+
+  dotenv.config();
+
+ async function startServer() {
+  const app = express();
+  const port = process.env.PORT || 3000;
+
+  // Middleware
+  app.use(express.json());
+  app.use(cors());
+
+  // Health Route
+  app.get("/", (req, res) => {
+    res.json({
+      message: "RepoTracker API Running"
     });
-  },
-  async (argv) => {
-    console.log("commit reverted successfully");
-    await revertRepo(argv.commitHash);
+  });
+
+  // Database Connection
+  try {
+    await mongoose.connect(process.env.MONGODB_URI);
+    console.log(" MongoDB Connected");
+  } catch (err) {
+    console.error(" MongoDB Connection Failed:", err.message);
   }
-  )
-  .demandCommand(1, "Please provide a command")
-  .help()
-  .parse();
+
+  // Start Server
+  app.listen(port, () => {
+    console.log(` Server running on port ${port}`);
+  });
+}
+
+startServer();
+
