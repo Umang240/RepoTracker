@@ -4,7 +4,7 @@ import bodyParser from "body-parser";
 import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
-// import {server} from "socket.io";
+import mainRouter from "./routes/main_router.js";
 
 
   dotenv.config();
@@ -17,12 +17,6 @@ import dotenv from "dotenv";
   app.use(express.json());
   app.use(cors());
 
-  // Health Route
-  app.get("/", (req, res) => {
-    res.json({
-      message: "RepoTracker API Running"
-    });
-  });
 
   // Database Connection
   try {
@@ -31,6 +25,9 @@ import dotenv from "dotenv";
   } catch (err) {
     console.error(" MongoDB Connection Failed:", err.message);
   }
+
+  // Register Routes
+   app.use("/api", mainRouter);
 
   // Start Server
   app.listen(port, () => {
