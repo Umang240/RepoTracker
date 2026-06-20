@@ -7,6 +7,7 @@ RepoTracker is a Git-inspired version control system with a Node.js backend API.
 * Initialize and manage repository objects
 * Git-style add/commit/push/pull/revert flows
 * Backend API with Express and MongoDB
+* User signup and login with JWT authentication
 * User, repository, and issue data models
 * AWS S3 support for remote repository storage
 
@@ -27,6 +28,15 @@ RepoTracker is a Git-inspired version control system with a Node.js backend API.
 * **Repository** — name, description, content entries, visibility, owner, linked issues
 * **Issue** — title, description, status, linked repository
 
+## Authentication API
+
+The backend now exposes user authentication endpoints through the API router:
+
+* `POST /api/users/signup` — creates a new user, hashes the password, and returns a JWT token
+* `POST /api/users/login` — verifies credentials and returns a JWT token
+
+Signup expects `username`, `email`, and `password` in the request body. Login expects `email` and `password`. Both endpoints use `JWT_SECRET_KEY` to sign tokens.
+
 ## Project Structure
 
 ```text
@@ -37,6 +47,7 @@ backend/
   │   ├── issue_model.js
   │   ├── repo_model.js
   │   └── user_model.js
+  ├── routes/
   ├── server.js
   ├── package.json
 docs/
@@ -70,6 +81,7 @@ node server.js revert <commit.hash>
 ## Current Progress
 
 * ✅ Backend Express API server
+* ✅ User signup and login endpoints with JWT auth
 * ✅ MongoDB user/repository/issue models
 * ✅ Git-inspired repository operations
 * ✅ AWS S3 integration for remote storage
@@ -81,5 +93,3 @@ node server.js revert <commit.hash>
 * Build a Node.js API with Express and MongoDB
 * Implement backend data models for users, repos, and issues
 * Explore cloud storage integration using AWS S3
-
-
