@@ -129,9 +129,153 @@ export const login = async (req, res) => {
       "Login Error:",
       err.message
     );
+    return res.status(500).json({
+      message: "Server Error",
+    });
+  }
+};
+// get all user profiles
+export const getAllUsers = async (req, res) => {
+  try {
+
+    const users = await User.find({})
+      .select("-password");
+
+    res.status(200).json(users);
+
+  } catch (err) {
+
+    console.error(
+      "Error fetching users:",
+      err.message
+    );
+
+    res.status(500).json({
+      message: "Server Error"
+    });
+  }
+};
+
+// Get specific user profile
+export const getUserProfile = async (req, res) => {
+
+  const userId = req.params.id;
+
+  try {
+
+    const user = await User.findById(userId)
+      .select("-password");
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found"
+      });
+    }
+
+    return res.status(200).json(user);
+
+  } catch (err) {
+
+    console.error(
+      "Error fetching profile:",
+      err.message
+    );
+
+    return res.status(500).json({
+      message: "Server Error"
+    });
+  }
+};
+
+export const updateUserProfile = async (req, res) => {
+
+  const userId = req.params.id;
+  const { email, password } = req.body;
+
+  try {
+
+    const updateFields = {};
+
+    // Update email if provided
+    if (email) {
+      updateFields.email = email;
+    }
+
+    // Update password if provided
+    if (password) {
+
+      const salt = await bcrypt.genSalt(10);
+
+      const hashedPassword =
+        await bcrypt.hash(password, salt);
+
+      updateFields.password =
+        hashedPassword;
+    }
+
+    const updatedUser =
+      await User.findByIdAndUpdate(
+        userId,
+        { $set: updateFields },
+        {
+          new: true,
+          runValidators: true,
+        }
+      ).select("-password");
+
+    if (!updatedUser) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Profile updated successfully",
+      user: updatedUser,
+    });
+
+  } catch (err) {
+
+    console.error(
+      "Update Error:",
+      err.message
+    );
 
     return res.status(500).json({
       message: "Server Error",
+    });
+
+  }
+};
+
+export const deleteUserProfile = async (req, res) => {
+
+  const userId = req.params.id;
+
+  try {
+
+    const deletedUser =
+      await User.findByIdAndDelete(userId);
+
+    if (!deletedUser) {
+      return res.status(404).json({
+        message: "User not found"
+      });
+    }
+
+    return res.status(200).json({
+      message: "User profile deleted successfully"
+    });
+
+  } catch (err) {
+
+    console.error(
+      "Delete Error:",
+      err.message
+    );
+
+    return res.status(500).json({
+      message: "Server Error"
     });
 
   }
