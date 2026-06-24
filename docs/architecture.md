@@ -16,7 +16,8 @@ Backend Controllers
   ├── commit
   ├── push
   ├── pull
-  └── revert
+  ├── revert
+  └── user auth (signup/login)
   │
   ▼
 Repository Engine
@@ -38,6 +39,41 @@ MongoDB / Mongoose
   ├── User
   ├── Repository
   └── Issue
+
+User management flow:
+
+Client
+  │
+  ▼
+API endpoints
+  ├── POST /api/users/signup
+  ├── POST /api/users/login
+  ├── GET /api/users/allUsers
+  ├── GET /api/users/:id
+  ├── PUT /api/users/:id
+  └── DELETE /api/users/:id
+  │
+  ▼
+Controllers / MongoDB
+
+Authentication flow:
+
+User client
+  │
+  ▼
+POST /api/users/signup or /api/users/login
+  │
+  ▼
+user_router.js -> userController.js
+  │
+  ▼
+Hash password / compare password
+  │
+  ▼
+Create JWT token
+  │
+  ▼
+MongoDB User collection
 ```
 
 ## Backend Data Model
@@ -46,6 +82,7 @@ MongoDB / Mongoose
   * username, email, password
   * githubUsername, bio
   * repositories, followedUsers, starRepos
+  * JWT token returned by signup/login endpoints
 
 * **Repository**
   * name, description, content entries
@@ -66,6 +103,8 @@ backend/
 │   ├── issue_model.js
 │   ├── repo_model.js
 │   └── user_model.js
+├── routes/
+│   └── user_router.js
 ├── server.js
 └── package.json
 

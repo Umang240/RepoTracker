@@ -14,6 +14,47 @@ The server listens on `process.env.PORT || 3000` and includes a health route at 
 
 ---
 
+## User Authentication
+
+The API includes signup and login routes under the `/api/users` prefix.
+
+### Signup
+
+```bash
+POST /api/users/signup
+```
+
+Request body:
+
+```json
+{
+	"username": "alice",
+	"email": "alice@example.com",
+	"password": "your-password"
+}
+```
+
+Returns a JWT token and the created user id when the user is created successfully.
+
+### Login
+
+```bash
+POST /api/users/login
+```
+
+Request body:
+
+```json
+{
+	"email": "alice@example.com",
+	"password": "your-password"
+}
+```
+
+Returns a JWT token and the authenticated user id when credentials are valid.
+
+---
+
 ## Initialize Repository
 
 ```bash
@@ -129,7 +170,7 @@ The backend defines the following MongoDB models in `backend/models`:
 
 ## Notes
 
-This repository combines version control operations with a backend data model layer for user, repository, and issue management.
+This repository combines version control operations with a backend data model layer for user authentication, repository, and issue management.
 ```
 
 

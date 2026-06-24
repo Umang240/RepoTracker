@@ -7,6 +7,7 @@ RepoTracker is a Git-inspired version control system with a Node.js backend API.
 * Initialize and manage repository objects
 * Git-style add/commit/push/pull/revert flows
 * Backend API with Express and MongoDB
+* User signup, login, and full user CRUD operations with JWT authentication
 * User, repository, and issue data models
 * AWS S3 support for remote repository storage
 
@@ -27,6 +28,22 @@ RepoTracker is a Git-inspired version control system with a Node.js backend API.
 * **Repository** — name, description, content entries, visibility, owner, linked issues
 * **Issue** — title, description, status, linked repository
 
+## Authentication API
+
+The backend exposes user authentication endpoints through the API router:
+
+* `POST /api/users/signup` — creates a new user, hashes the password, and returns a JWT token
+* `POST /api/users/login` — verifies credentials and returns a JWT token
+
+The backend also supports user CRUD and profile management:
+
+* `GET /api/users/allUsers` — retrieves all user profiles (excluding passwords)
+* `GET /api/users/:id` — retrieves a single user profile by id
+* `PUT /api/users/:id` — updates a user profile (email and/or password)
+* `DELETE /api/users/:id` — deletes a user profile
+
+Signup expects `username`, `email`, and `password` in the request body. Login expects `email` and `password`. Update expects optional `email` and/or `password` fields. All endpoints use `JWT_SECRET_KEY` to sign tokens for auth flows.
+
 ## Project Structure
 
 ```text
@@ -37,6 +54,7 @@ backend/
   │   ├── issue_model.js
   │   ├── repo_model.js
   │   └── user_model.js
+  ├── routes/
   ├── server.js
   ├── package.json
 docs/
@@ -67,9 +85,21 @@ node server.js pull
 node server.js revert <commit.hash>
 ```
 
+The API also supports user management via HTTP endpoints:
+
+```bash
+POST /api/users/signup
+POST /api/users/login
+GET /api/users/allUsers
+GET /api/users/:id
+PUT /api/users/:id
+DELETE /api/users/:id
+```
+
 ## Current Progress
 
 * ✅ Backend Express API server
+* ✅ User signup and login endpoints with JWT auth
 * ✅ MongoDB user/repository/issue models
 * ✅ Git-inspired repository operations
 * ✅ AWS S3 integration for remote storage
