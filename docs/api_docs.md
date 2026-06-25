@@ -225,5 +225,250 @@ DELETE /api/users/:id
 ## Notes
 
 * User endpoints are currently unauthenticated in this implementation; add middleware if JWT-protected access is required.
+* Repository endpoints are also currently unauthenticated and rely on valid MongoDB IDs for user and repository resources.
 * All responses use JSON format.
 * The user model includes fields such as `username`, `email`, `password`, `githubUsername`, `bio`, `repositories`, `followedUsers`, and `starRepos`.
+
+---
+
+# Repository API Documentation
+
+Repository endpoints are mounted under the `/api/repo` route prefix.
+
+## Create Repository
+
+Create a new repository object.
+
+### Endpoint
+
+```http
+POST /api/repo/create
+```
+
+### Request Body
+
+```json
+{
+  "owner": "<user-id>",
+  "name": "my-repo",
+  "description": "A sample repository",
+  "visibility": true,
+  "content": ["initial file content"],
+  "issues": []
+}
+```
+
+### Response
+
+```json
+{
+  "message": "Repository created!",
+  "repositoryID": "<created-repo-id>"
+}
+```
+
+---
+
+## Fetch Repositories for User
+
+Retrieve all repositories owned by a user.
+
+### Endpoint
+
+```http
+GET /api/repo/fetch/:userId
+```
+
+### Parameters
+
+* `userId` — MongoDB user ID
+
+### Response
+
+```json
+{
+  "repositories": [
+    {
+      "_id": "<repo-id>",
+      "name": "my-repo",
+      "description": "A sample repository",
+      "visibility": true,
+      "owner": {
+        "_id": "<user-id>",
+        "username": "alice",
+        "email": "alice@example.com"
+      },
+      "content": ["initial file content"],
+      "issues": []
+    }
+  ]
+}
+```
+
+---
+
+## Fetch Repository by ID
+
+Retrieve a repository by its id.
+
+### Endpoint
+
+```http
+GET /api/repo/fetch-repo/:repoId
+```
+
+### Parameters
+
+* `repoId` — MongoDB repository ID
+
+### Response
+
+```json
+{
+  "message": "Repository fetched successfully",
+  "repository": {
+    "_id": "<repo-id>",
+    "name": "my-repo",
+    "description": "A sample repository",
+    "visibility": true,
+    "owner": {
+      "_id": "<user-id>",
+      "username": "alice",
+      "email": "alice@example.com"
+    },
+    "content": ["initial file content"],
+    "issues": []
+  }
+}
+```
+
+---
+
+## Fetch Repository by Name
+
+Retrieve a repository by name.
+
+### Endpoint
+
+```http
+GET /api/repo/name/:name
+```
+
+### Parameters
+
+* `name` — repository name
+
+### Response
+
+```json
+{
+  "repository": {
+    "_id": "<repo-id>",
+    "name": "my-repo",
+    "description": "A sample repository",
+    "visibility": true,
+    "owner": {
+      "_id": "<user-id>",
+      "username": "alice",
+      "email": "alice@example.com"
+    },
+    "content": ["initial file content"],
+    "issues": []
+  }
+}
+```
+
+---
+
+## Update Repository
+
+Update repository content and/or description.
+
+### Endpoint
+
+```http
+PUT /api/repo/:repoId
+```
+
+### Parameters
+
+* `repoId` — MongoDB repository ID
+
+### Request Body
+
+```json
+{
+  "content": "new file content",
+  "description": "Updated description"
+}
+```
+
+### Response
+
+```json
+{
+  "message": "Repository updated successfully!",
+  "repository": {
+    "_id": "<repo-id>",
+    "name": "my-repo",
+    "description": "Updated description",
+    "visibility": true,
+    "owner": "<user-id>",
+    "content": ["initial file content", "new file content"],
+    "issues": []
+  }
+}
+```
+
+---
+
+## Toggle Repository Visibility
+
+Toggle repository visibility between public and private.
+
+### Endpoint
+
+```http
+PATCH /api/repo/:repoId/visibility
+```
+
+### Parameters
+
+* `repoId` — MongoDB repository ID
+
+### Response
+
+```json
+{
+  "message": "Repository is now Public",
+  "repository": {
+    "_id": "<repo-id>",
+    "visibility": true,
+    ...
+  }
+}
+```
+
+---
+
+## Delete Repository
+
+Delete a repository by its id.
+
+### Endpoint
+
+```http
+DELETE /api/repo/:repoId
+```
+
+### Parameters
+
+* `repoId` — MongoDB repository ID
+
+### Response
+
+```json
+{
+  "message": "Repository deleted successfully!"
+}
+```
