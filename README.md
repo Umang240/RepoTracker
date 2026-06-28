@@ -9,6 +9,7 @@ RepoTracker is a Git-inspired version control system with a Node.js backend API.
 * Backend API with Express and MongoDB
 * User signup, login, and full user CRUD operations with JWT authentication
 * Repository CRUD endpoints for create, fetch, update, visibility toggle, and delete
+* Issue CRUD endpoints for create, fetch, update, and delete
 * User, repository, and issue data models
 * AWS S3 support for remote repository storage
 
@@ -52,6 +53,14 @@ The backend also supports repository CRUD management via `/api/repo`:
 * `PUT /api/repo/:repoId` — update repository content or description
 * `PATCH /api/repo/:repoId/visibility` — toggle public/private visibility
 * `DELETE /api/repo/:repoId` — delete a repository
+
+The backend also exposes issue management endpoints through `/api/issue`:
+
+* `POST /api/issue/create/:repoId` — create a new issue for a repository
+* `GET /api/issue/all/:id` — list all issues for a repository
+* `GET /api/issue/:id` — fetch a single issue by id
+* `PUT /api/issue/update/:id` — update an issue title, description, or status
+* `DELETE /api/issue/delete/:id` — delete an issue by id
 
 Signup expects `username`, `email`, and `password` in the request body. Login expects `email` and `password`. Update expects optional `email` and/or `password` fields. All endpoints use `JWT_SECRET_KEY` to sign tokens for auth flows.
 

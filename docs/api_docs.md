@@ -222,6 +222,95 @@ DELETE /api/users/:id
 
 ---
 
+## Issue API Documentation
+
+Issue endpoints are mounted under the `/api/issue` route prefix.
+
+### Create Issue
+
+Create a new issue for a repository.
+
+#### Endpoint
+
+```http
+POST /api/issue/create/:repoId
+```
+
+#### Request Body
+
+```json
+{
+  "title": "Bug in repository setup",
+  "description": "The repo initialization flow is failing"
+}
+```
+
+#### Response
+
+```json
+{
+  "message": "Issue created successfully!",
+  "issue": {
+    "_id": "issue-id",
+    "title": "Bug in repository setup",
+    "description": "The repo initialization flow is failing",
+    "status": "open",
+    "repository": "repo-id"
+  }
+}
+```
+
+### Get All Issues for a Repository
+
+Retrieve all issues linked to a repository.
+
+#### Endpoint
+
+```http
+GET /api/issue/all/:id
+```
+
+### Get Issue by ID
+
+Retrieve a single issue by its MongoDB ID.
+
+#### Endpoint
+
+```http
+GET /api/issue/:id
+```
+
+### Update Issue
+
+Update the title, description, or status of an existing issue.
+
+#### Endpoint
+
+```http
+PUT /api/issue/update/:id
+```
+
+#### Request Body
+
+```json
+{
+  "title": "Updated issue title",
+  "status": "closed"
+}
+```
+
+### Delete Issue
+
+Delete an issue by ID.
+
+#### Endpoint
+
+```http
+DELETE /api/issue/delete/:id
+```
+
+---
+
 ## Notes
 
 * User endpoints are currently unauthenticated in this implementation; add middleware if JWT-protected access is required.
