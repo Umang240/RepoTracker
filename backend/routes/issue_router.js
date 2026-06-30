@@ -1,17 +1,19 @@
 import express from "express";
-import { createIssue,
-    updateIssueById,
-    deleteIssueById,
-    getAllIssues,
-    getIssueById
- } from "../Controllers/issueController.js";
+import {
+  createIssue,
+  updateIssueById,
+  deleteIssueById,
+  getAllIssues,
+  getIssueById,
+} from "../Controllers/issueController.js";
+import { authMiddleware } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.post("/create/:repoId", createIssue);
-router.put("/update/:id", updateIssueById);
-router.delete("/delete/:id", deleteIssueById);
-router.get("/all/:id", getAllIssues);
-router.get("/:id", getIssueById);
+router.post("/create/:repoId", authMiddleware, createIssue);
+router.put("/update/:id", authMiddleware, updateIssueById);
+router.delete("/delete/:id", authMiddleware, deleteIssueById);
+router.get("/all/:id", authMiddleware, getAllIssues);
+router.get("/:id", authMiddleware, getIssueById);
 
 export default router;
