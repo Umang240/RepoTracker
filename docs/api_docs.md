@@ -311,10 +311,21 @@ DELETE /api/issue/delete/:id
 
 ---
 
-## Notes
+## Authentication
 
-* User endpoints are currently unauthenticated in this implementation; add middleware if JWT-protected access is required.
-* Repository endpoints are also currently unauthenticated and rely on valid MongoDB IDs for user and repository resources.
+Protected routes now require a valid JWT token passed through the `Authorization` header:
+
+```http
+Authorization: Bearer <jwt-token>
+```
+
+* `POST /api/users/signup` and `POST /api/users/login` remain public.
+* All user, repository, and issue routes listed below now use `authMiddleware` and require authentication.
+* The backend also includes rate limiting middleware for common abuse points:
+  * `POST /api/users/signup` — limited to 10 requests per hour
+  * `POST /api/users/login` — limited to 5 requests per 15 minutes
+  * `POST /api/repo/create` — limited to 50 requests per hour
+  * `POST /api/issue/create/:repoId` — limited to 50 requests per hour
 * All responses use JSON format.
 * The user model includes fields such as `username`, `email`, `password`, `githubUsername`, `bio`, `repositories`, `followedUsers`, and `starRepos`.
 

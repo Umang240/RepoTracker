@@ -8,11 +8,13 @@ import {
   deleteUserProfile,
 } from "../Controllers/userController.js";
 import { authMiddleware } from "../middleware/authMiddleware.js";
+import { signupLimiter } from "../middleware/rateLimiter.js";
+import { loginLimiter } from "../middleware/rateLimiter.js";
 
 const router = express.Router();
 
-router.post("/signup", signup);
-router.post("/login", login);
+router.post("/signup", signupLimiter, signup);
+router.post("/login", loginLimiter, login);
 router.get("/allUsers", authMiddleware, getAllUsers);
 router.get("/:id", authMiddleware, getUserProfile);
 router.put("/:id", authMiddleware, updateUserProfile);

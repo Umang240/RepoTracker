@@ -8,6 +8,8 @@ RepoTracker is a Git-inspired version control system with a Node.js backend API.
 * Git-style add/commit/push/pull/revert flows
 * Backend API with Express and MongoDB
 * User signup, login, and full user CRUD operations with JWT authentication
+* Protected user, repository, and issue routes enforced through authMiddleware
+* Rate limiting for signup, login, repository creation, and issue creation
 * Repository CRUD endpoints for create, fetch, update, visibility toggle, and delete
 * Issue CRUD endpoints for create, fetch, update, and delete
 * User, repository, and issue data models
@@ -37,32 +39,40 @@ The backend exposes user authentication endpoints through the API router:
 * `POST /api/users/signup` — creates a new user, hashes the password, and returns a JWT token
 * `POST /api/users/login` — verifies credentials and returns a JWT token
 
+Protected routes now require a valid JWT via `authMiddleware`. Send the token in the `Authorization` header using the format:
+
+```http
+Authorization: Bearer <jwt-token>
+```
+
+The backend also applies rate limiting to key actions: signup, login, repository creation, and issue creation.
+
 The backend also supports user CRUD and profile management:
 
-* `GET /api/users/allUsers` — retrieves all user profiles (excluding passwords)
-* `GET /api/users/:id` — retrieves a single user profile by id
-* `PUT /api/users/:id` — updates a user profile (email and/or password)
-* `DELETE /api/users/:id` — deletes a user profile
+* `GET /api/users/allUsers` — retrieves all user profiles (excluding passwords) — requires authentication
+* `GET /api/users/:id` — retrieves a single user profile by id — requires authentication
+* `PUT /api/users/:id` — updates a user profile (email and/or password) — requires authentication
+* `DELETE /api/users/:id` — deletes a user profile — requires authentication
 
 The backend also supports repository CRUD management via `/api/repo`:
 
-* `POST /api/repo/create` — create a new repository
-* `GET /api/repo/fetch/:userId` — list repositories for a user
-* `GET /api/repo/fetch-repo/:repoId` — fetch a repository by id
-* `GET /api/repo/name/:name` — fetch a repository by name
-* `PUT /api/repo/:repoId` — update repository content or description
-* `PATCH /api/repo/:repoId/visibility` — toggle public/private visibility
-* `DELETE /api/repo/:repoId` — delete a repository
+* `POST /api/repo/create` — create a new repository — requires authentication
+* `GET /api/repo/fetch/:userId` — list repositories for a user — requires authentication
+* `GET /api/repo/fetch-repo/:repoId` — fetch a repository by id — requires authentication
+* `GET /api/repo/name/:name` — fetch a repository by name — requires authentication
+* `PUT /api/repo/:repoId` — update repository content or description — requires authentication
+* `PATCH /api/repo/:repoId/visibility` — toggle public/private visibility — requires authentication
+* `DELETE /api/repo/:repoId` — delete a repository — requires authentication
 
 The backend also exposes issue management endpoints through `/api/issue`:
 
-* `POST /api/issue/create/:repoId` — create a new issue for a repository
-* `GET /api/issue/all/:id` — list all issues for a repository
-* `GET /api/issue/:id` — fetch a single issue by id
-* `PUT /api/issue/update/:id` — update an issue title, description, or status
-* `DELETE /api/issue/delete/:id` — delete an issue by id
+* `POST /api/issue/create/:repoId` — create a new issue for a repository — requires authentication
+* `GET /api/issue/all/:id` — list all issues for a repository — requires authentication
+* `GET /api/issue/:id` — fetch a single issue by id — requires authentication
+* `PUT /api/issue/update/:id` — update an issue title, description, or status — requires authentication
+* `DELETE /api/issue/delete/:id` — delete an issue by id — requires authentication
 
-Signup expects `username`, `email`, and `password` in the request body. Login expects `email` and `password`. Update expects optional `email` and/or `password` fields. All endpoints use `JWT_SECRET_KEY` to sign tokens for auth flows.
+Signup expects `username`, `email`, and `password` in the request body. Login expects `email` and `password`. Update expects optional `email` and/or `password` fields. All protected endpoints use `JWT_SECRET_KEY` to verify tokens for auth flows.
 
 ## Project Structure
 
