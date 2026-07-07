@@ -10,6 +10,7 @@ import {
 import { authMiddleware } from "../middleware/authMiddleware.js";
 import { signupLimiter } from "../middleware/rateLimiter.js";
 import { loginLimiter } from "../middleware/rateLimiter.js";
+import { logout } from "../Controllers/userController.js";
 
 const router = express.Router();
 
@@ -19,6 +20,7 @@ router.get("/allUsers", authMiddleware, getAllUsers);
 router.get("/:id", authMiddleware, getUserProfile);
 router.put("/:id", authMiddleware, updateUserProfile);
 router.delete("/:id", authMiddleware, deleteUserProfile);
+router.post("/logout", logout);
 
 export default router;
 

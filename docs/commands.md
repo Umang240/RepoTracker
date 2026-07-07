@@ -34,7 +34,7 @@ Request body:
 }
 ```
 
-Returns a JWT token and the created user id when the user is created successfully.
+Sets an httpOnly `token` cookie and returns the created user id when the user is created successfully.
 
 ### Login
 
@@ -51,7 +51,7 @@ Request body:
 }
 ```
 
-Returns a JWT token and the authenticated user id when credentials are valid.
+Sets an httpOnly `token` cookie and returns the authenticated user id when credentials are valid.
 
 ---
 

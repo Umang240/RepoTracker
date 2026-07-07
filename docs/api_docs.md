@@ -38,7 +38,6 @@ POST /api/users/signup
 ```json
 {
   "message": "Signup successful",
-  "token": "<jwt-token>",
   "userId": "<created-user-id>"
 }
 ```
@@ -46,7 +45,8 @@ POST /api/users/signup
 ### Notes
 
 * The password is hashed before storage.
-* The response includes a JWT token for authenticated requests.
+* On successful signup, the backend sets an httpOnly cookie named `token` containing the JWT.
+* The client should rely on the cookie for authentication rather than storing the token in localStorage.
 
 ---
 
@@ -74,10 +74,14 @@ POST /api/users/login
 ```json
 {
   "message": "Login successful",
-  "token": "<jwt-token>",
   "userId": "<authenticated-user-id>"
 }
 ```
+
+### Notes
+
+* On successful login, the backend sets an httpOnly cookie named `token` containing the JWT.
+* The browser will automatically send this cookie with subsequent requests when the app is served from the same origin.
 
 ---
 
@@ -313,13 +317,12 @@ DELETE /api/issue/delete/:id
 
 ## Authentication
 
-Protected routes now require a valid JWT token passed through the `Authorization` header:
-
-```http
-Authorization: Bearer <jwt-token>
-```
+Protected routes now require a valid JWT that is stored in an httpOnly cookie named `token`.
 
 * `POST /api/users/signup` and `POST /api/users/login` remain public.
+* The backend sets the cookie on successful signup/login and clears it on logout.
+* Browser-based clients automatically send the cookie with requests to the same origin.
+* API clients should use cookie-based auth (for example, `credentials: 'include'` in fetch/XHR requests) instead of sending a bearer token in the `Authorization` header.
 * All user, repository, and issue routes listed below now use `authMiddleware` and require authentication.
 * The backend also includes rate limiting middleware for common abuse points:
   * `POST /api/users/signup` — limited to 10 requests per hour

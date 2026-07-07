@@ -12,5 +12,6 @@ mainRouter.get("/", (req,res) => {
 mainRouter.use("/users", userRouter);
 mainRouter.use("/repo", repoRouter);
 mainRouter.use("/issue", issueRouter);
+// mainRouter.use("/ai", aiRouter);
 
 export default mainRouter;

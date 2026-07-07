@@ -7,15 +7,12 @@ import IssueSchema from "../models/issue_model.js";
 
 
 export async function createRepo(req,res) {
-     const { owner, name, issues, content, description, visibility } = req.body;
+     const { name, issues, content, description, visibility } = req.body;
+     const owner = req.user.id;
 
   try {
     if (!name) {
       return res.status(400).json({ error: "Repository name is required!" });
-    }
-
-    if (!mongoose.Types.ObjectId.isValid(owner)) {
-      return res.status(400).json({ error: "Invalid User ID!" });
     }
     
     const user = await User.findById(owner);

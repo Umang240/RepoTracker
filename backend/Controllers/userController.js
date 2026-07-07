@@ -41,20 +41,9 @@ export const signup = async (req, res) => {
       starRepos: [],
     });
 
-    // Generate JWT
-    const token = jwt.sign(
-      {
-        id: user._id,
-      },
-      process.env.JWT_SECRET_KEY,
-      {
-        expiresIn: "1h",
-      }
-    );
 
     return res.status(201).json({
-      message: "Signup successful",
-      token,
+      message: "Signup successful, Please login with you email.",
       userId: user._id,
     });
 
@@ -75,7 +64,6 @@ export const signup = async (req, res) => {
 
 export const login = async (req, res) => {
   try {
-
     const { email, password } = req.body;
 
     // Validate input
@@ -95,10 +83,7 @@ export const login = async (req, res) => {
     }
 
     // Compare password
-    const isMatch = await bcrypt.compare(
-      password,
-      user.password
-    );
+    const isMatch = await bcrypt.compare(password, user.password);
 
     if (!isMatch) {
       return res.status(401).json({
@@ -117,23 +102,33 @@ export const login = async (req, res) => {
       }
     );
 
+    // Store JWT in cookie
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 1000,
+    });
+
     return res.status(200).json({
       message: "Login successful",
-      token,
-      userId: user._id,
+      user: {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+      },
     });
 
   } catch (err) {
+    console.error("Login Error:", err.message);
 
-    console.error(
-      "Login Error:",
-      err.message
-    );
     return res.status(500).json({
       message: "Server Error",
     });
   }
 };
+
+
 // get all user profiles
 export const getAllUsers = async (req, res) => {
   try {
@@ -278,5 +273,27 @@ export const deleteUserProfile = async (req, res) => {
       message: "Server Error"
     });
 
+  }
+};
+
+//logout user
+export const logout = (req, res) => {
+  try {
+    res.clearCookie("token", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+    });
+
+    return res.status(200).json({
+      message: "Logged out successfully",
+    });
+
+  } catch (err) {
+    console.error("Logout Error:", err.message);
+
+    return res.status(500).json({
+      message: "Server Error",
+    });
   }
 };

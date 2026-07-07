@@ -11,7 +11,7 @@ import { issueLimiter } from "../middleware/rateLimiter.js";
 
 const router = express.Router();
 
-router.post("/create/:repoId", authMiddleware, issueCreateLimiter, createIssue);
+router.post("/create/:repoId", authMiddleware, issueLimiter, createIssue);
 router.put("/update/:id", authMiddleware, updateIssueById);
 router.delete("/delete/:id", authMiddleware, deleteIssueById);
 router.get("/all/:id", authMiddleware, getAllIssues);

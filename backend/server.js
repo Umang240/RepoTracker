@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import cors from "cors";
 import dotenv from "dotenv";
 import mainRouter from "./routes/main_router.js";
+import cookieParser from "cookie-parser";
 
 
   dotenv.config();
@@ -15,7 +16,11 @@ import mainRouter from "./routes/main_router.js";
 
   // Middleware
   app.use(express.json());
-  app.use(cors());
+  app.use(cookieParser());
+  app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+}));
 
 
   // Database Connection

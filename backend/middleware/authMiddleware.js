@@ -1,42 +1,32 @@
 import jwt from "jsonwebtoken";
 
-export const authMiddleware = (
-  req,
-  res,
-  next
-) => {
-
+export const authMiddleware = (req, res, next) => {
   try {
+    // Read token from cookie
+    const token = req.cookies.token;
 
-    const authHeader =
-      req.headers.authorization;
-
-    if (!authHeader) {
+    // Check if token exists
+    if (!token) {
       return res.status(401).json({
-        error: "Access denied. No token provided."
+        error: "Access denied. Please login first.",
       });
     }
 
-    const token =
-      authHeader.split(" ")[1];
+    // Verify JWT
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET_KEY
+    );
 
-    // Verify token
-    const decoded =
-      jwt.verify(
-        token,
-        process.env.JWT_SECRET_KEY
-      );
-
-    // Attach user data to request
+    // Attach user info to request
     req.user = decoded;
 
-    // Continue to controller
+    // Continue to next middleware/controller
     next();
 
   } catch (err) {
-
     return res.status(401).json({
-      error: "Invalid or expired token"
+      error: "Invalid or expired token.",
     });
   }
 };

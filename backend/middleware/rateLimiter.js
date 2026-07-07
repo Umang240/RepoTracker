@@ -31,12 +31,12 @@ export const  issueLimiter = rateLimit({
     error: "Too many attempts to create issue in this repository. Please try again later."
   }
 });
-// export const aiLimiter = rateLimit({
-//   windowMs: 60 * 60 * 1000,
-//   max: 20,
-//   message: {
-//     error: "AI usage limit reached. Please try again later."
-//   }
-// });
 
-//eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhNDYyMTljZTJkM2Y0Y2MzMzBiNzI5ZSIsImlhdCI6MTc4Mjk4MTAyMCwiZXhwIjoxNzgyOTg0NjIwfQ.oYFWnAEilQFTDG8clIIz9u2lYaHkkEuBXCs1ZwVjAbI
+export const aiLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 20,
+  message: {
+    error: "AI usage limit reached. Please try again later."
+  }
+});
+

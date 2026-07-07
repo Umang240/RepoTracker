@@ -73,6 +73,12 @@ Hash password / compare password
 Create JWT token
   │
   ▼
+Set `token` as an httpOnly cookie
+  │
+  ▼
+authMiddleware reads the cookie on protected requests
+  │
+  ▼
 MongoDB User collection
 ```
 
@@ -82,7 +88,7 @@ MongoDB User collection
   * username, email, password
   * githubUsername, bio
   * repositories, followedUsers, starRepos
-  * JWT token returned by signup/login endpoints
+  * JWT token stored in an httpOnly cookie after signup/login
 
 * **Repository**
   * name, description, content entries

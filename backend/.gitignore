@@ -1,2 +1,4 @@
 node_modules/
 .env
+ai_router.js
+aiLog_model.js
