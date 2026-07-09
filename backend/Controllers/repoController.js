@@ -1,3 +1,4 @@
+
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
@@ -199,11 +200,18 @@ export async function updateRepositoryById(req, res) {
     const repository =
       await Repository.findById(repoId);
 
+
     if (!repository) {
       return res.status(404).json({
         error: "Repository not found!"
       });
     }
+
+    if (repository.owner.toString() !== req.user.id) {
+      return res.status(403).json({
+        message: "Unauthorized"
+    });
+      }
 
     if (content) {
       repository.content.push(content);
@@ -256,6 +264,12 @@ export async function toggleVisibilityById(req, res) {
       });
     }
 
+    if (repository.owner.toString() !== req.user.id) {
+      return res.status(403).json({
+        message: "Unauthorized"
+    });
+        }
+
     repository.visibility =
       !repository.visibility;
 
@@ -290,8 +304,7 @@ export async function deleteRepositoryById(req, res) {
   const { repoId } = req.params;
 
   try {
-    const repository =
-      await Repository.findByIdAndDelete(repoId);
+    const repository = await Repository.findById(repoId);
 
     if (!repository) {
       return res.status(404).json({
@@ -299,7 +312,19 @@ export async function deleteRepositoryById(req, res) {
       });
     }
 
-    res.json({
+    if (repository.owner.toString() !== req.user.id) {
+      return res.status(403).json({
+        message: "Unauthorized"
+      });
+    }
+
+    await User.findByIdAndUpdate(repository.owner, {
+      $pull: { repositories: repoId },
+    });
+
+    await Repository.findByIdAndDelete(repoId);
+
+    res.status(200).json({
       message: "Repository deleted successfully!"
     });
 
@@ -313,4 +338,3 @@ export async function deleteRepositoryById(req, res) {
   }
 }
 
-// work on issue controller
